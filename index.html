@@ -145,7 +145,7 @@ function openForm(t,id,pre){const c=E[t],key=t+'|'+(id||''),o={...(id?get(id):pr
  $('#pl').innerHTML=PL.map(p=>`<option>${p}</option>`).join('');
  show(`<h2>${id?'Editar':'Novo(a)'} · ${c.n}</h2>${fs}<div class="act">${id?`<button onclick="del('${id}')">Excluir</button>`:''}<button onclick="dlg.close()">Cancelar</button><button class="btn" onclick="sv('${t}','${id||''}')">${id?'Salvar alterações':'Salvar'}</button></div>`);cur.init=snap()}
 function lg(o,old,K){const l=old||[],a=l[l.length-1];if(!K.some(k=>o[k]!==undefined))return l;if(a&&K.every(k=>a[k]===o[k]))return l;const v={};K.forEach(k=>v[k]=o[k]);return[...l,{d:today(),src:'Manual',...v}]}
-function sv(t,id){document.querySelectorAll('.form-rich').forEach(el=>{const k=el.id.replace('formrich-',''),ta=dlg.querySelector('[name="'+k+'"]');if(ta)ta.value=el.innerText.replace(/\\u00a0/g,' ').trim()});const c=E[t],old=id?get(id):null,o=id?{...old}:{};dlg.querySelectorAll('[name]').forEach(e=>o[e.name]=e.value.trim());document.querySelectorAll('.form-rich').forEach(el=>{const k=el.id.replace('formrich-','');o[k+'Html']=el.innerHTML});
+function sv(t,id){document.querySelectorAll('.form-rich').forEach(el=>{const k=el.id.replace('formrich-',''),ta=dlg.querySelector('[name="'+k+'"]');if(ta)ta.value=el.innerText.replace(/\u00a0/g,' ').trim()});const c=E[t],old=id?get(id):null,o=id?{...old}:{};dlg.querySelectorAll('[name]').forEach(e=>o[e.name]=e.value.trim());document.querySelectorAll('.form-rich').forEach(el=>{const k=el.id.replace('formrich-','');o[k+'Html']=el.innerHTML});
  for(const f of c.f){if(f[2]==='number'){if(o[f[0]]===''){delete o[f[0]];continue}o[f[0]]=+o[f[0]];if(!(o[f[0]]>=0))return toast('Informe números válidos (zero ou maior).',1)}
   if(/link$/.test(f[0])||f[0]==='link'){if(o[f[0]]&&!/^https?:\/\//i.test(o[f[0]]))o[f[0]]='https://'+o[f[0]]}}
  if(c.f.some(f=>f[0]==='title')&&!o.title&&!(t==='pub'&&o.cid))o.title='Sem título';if(t==='net'&&!o.plat)o.plat='Outra rede';
@@ -180,7 +180,7 @@ function formCmd(k,cmd,val){const ed=$('#formrich-'+k);if(!ed)return;ed.focus();
 function formFont(k,v){formCmd(k,'fontName',v)}
 function formPick(kind,val){FORMPENDING[kind]=val}
 function formApply(kind){if(!FORMACTIVE)return;formCmd(FORMACTIVE,kind==='text'?'foreColor':'hiliteColor',FORMPENDING[kind])}
-function formSync(k){const ed=$('#formrich-'+k),ta=dlg.querySelector('[name="'+k+'"]');if(ed&&ta)ta.value=ed.innerText.replace(/\\u00a0/g,' ')}
+function formSync(k){const ed=$('#formrich-'+k),ta=dlg.querySelector('[name="'+k+'"]');if(ed&&ta)ta.value=ed.innerText.replace(/\u00a0/g,' ')}
 
 function rfSave(){const c=get(CV);if(!c)return;const val=k=>{const el=$('#rf-'+k);return el?el.innerText.replace(/\u00a0/g,' '):c[k]||''},html=k=>{const el=$('#rf-'+k);return el?el.innerHTML:c[k+'Html']||''};RF=false;RFSEL=null;put({...c,hook:val('hook'),dev:val('dev'),end:val('end'),hookHtml:html('hook'),devHtml:html('dev'),endHtml:html('end')});toast('Formatação do roteiro salva.')}
 function rfFont(v){rfCmd('fontName',v)}
