@@ -158,7 +158,8 @@ const dup=id=>{put({...get(id),id:'',title:get(id).title+' (cópia)',status:'Ide
 const arch=id=>{put({...get(id),status:'Arquivado',ed:Date.now()});toast('Conteúdo arquivado.')};
 function toC(id){const i=get(id);if(i.cid&&get(i.cid))return toast('Esta ideia já virou um conteúdo.',1);const c={t:'content',id:nid(),title:i.title,plat:i.plat,cat:i.cat,status:'Ideia',rlink:i.link,extra:[i.desc,i.notes].filter(Boolean).join('\n\n'),ideaId:id,cd:today(),ed:Date.now()};
  put(c);put({...i,cid:c.id,status:'Em desenvolvimento'});act('Ideia transformada em conteúdo: '+i.title);toast('Conteúdo criado a partir da ideia.')}
-function mv(e,k){e.preventDefault();const[t,id]=e.dataTransfer.getData('text').split(function openC(id){RF=false;RFSEL=null;CV=id;render()}
+function mv(e,k){e.preventDefault();const[t,id]=e.dataTransfer.getData('text').split('|'),x=get(id),f={content:'date',task:'due',ev:'date',pub:'dt'}[t];if(!x||!f)return;put({...x,[f]:k,ed:Date.now()});toast('Data alterada.')}
+function openC(id){RF=false;RFSEL=null;CV=id;render()}
 function closeC(){RF=false;RFSEL=null;CV=null;render()}
 function setSz(d){RS=Math.max(14,Math.min(56,RS+d));try{localStorage.setItem('ccs',RS)}catch(e){}render()}
 const dupC=id=>{dup(id);closeC()};
